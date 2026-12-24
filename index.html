@@ -28,7 +28,7 @@
       overflow-x: hidden;
     }
 
-    /* Repeating Side Vine Borders (Fixed SVG Namespace) */
+    /* Repeating Side Vine Borders */
     .side-vine {
       position: fixed;
       top: 0;
@@ -46,7 +46,7 @@
 
     /* Main Container */
     .container {
-      max-width: 1360px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 40px 85px 80px;
     }
@@ -70,18 +70,20 @@
       letter-spacing: 4px;
     }
 
-    /* Side-by-Side Album Rows (Strict 1 : 3 Ratio) */
+    /* Side-by-Side Album Rows (1 : 3 Ratio on Desktop) */
     .album-row {
       display: flex;
       flex-direction: row;
       align-items: stretch;
-      gap: 28px;
+      justify-content: space-between;
+      gap: 32px;
       margin-bottom: 65px;
     }
 
-    /* Left Text Box (1 part) */
+    /* Left Text Box */
     .text-box {
-      flex: 1 1 25%;
+      flex: 1;
+      min-width: 220px;
       background-color: var(--card-black);
       border: 2px solid var(--halloween-orange);
       border-radius: 6px;
@@ -98,16 +100,18 @@
 
     .text-content {
       padding: 20px;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       line-height: 1.65;
       color: #e0e0e0;
       flex: 1;
+      display: flex;
+      align-items: center;
     }
 
-    /* Right Large Photo Frame (3 parts = 3x text box width) */
+    /* Right Large Photo Frame */
     .photo-box {
-      flex: 3 1 75%;
-      min-height: 460px;
+      flex: 3;
+      min-height: 440px;
       position: relative;
       border: 3px solid var(--halloween-orange);
       border-radius: 6px;
@@ -122,8 +126,8 @@
     .photo-box img {
       width: 100%;
       height: 100%;
-      min-height: 430px;
-      max-height: 560px;
+      min-height: 410px;
+      max-height: 540px;
       object-fit: cover;
       display: block;
       border-radius: 3px;
@@ -132,16 +136,16 @@
     /* Corner Flower Vine Accents on Photo Boxes */
     .vine-corner {
       position: absolute;
-      width: 100px;
-      height: 100px;
+      width: 85px;
+      height: 85px;
       pointer-events: none;
       z-index: 5;
     }
 
-    .vine-tl { top: -14px; left: -14px; }
-    .vine-tr { top: -14px; right: -14px; transform: scaleX(-1); }
-    .vine-bl { bottom: -14px; left: -14px; transform: scaleY(-1); }
-    .vine-br { bottom: -14px; right: -14px; transform: scale(-1, -1); }
+    .vine-tl { top: -12px; left: -12px; }
+    .vine-tr { top: -12px; right: -12px; transform: scaleX(-1); }
+    .vine-bl { bottom: -12px; left: -12px; transform: scaleY(-1); }
+    .vine-br { bottom: -12px; right: -12px; transform: scale(-1, -1); }
 
     /* Bottom Footer Message */
     footer.orange-bar {
@@ -152,22 +156,60 @@
       font-style: italic;
     }
 
-    /* Only stack on very narrow phone screens */
-    @media (max-width: 550px) {
-      .container { padding: 20px 45px 40px; }
-      .side-vine { width: 36px; background-size: 36px 160px; }
-      .album-row { flex-direction: column; }
-      .photo-box { min-height: 280px; }
-      .photo-box img { min-height: 250px; }
+    /* Mobile-First & Small Screen Adjustments */
+    @media (max-width: 900px) {
+      .container {
+        padding: 20px 32px 45px;
+      }
+      .side-vine {
+        width: 28px;
+        background-size: 28px 140px;
+      }
+      header.orange-bar {
+        font-size: 1.65rem;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+        padding: 12px 14px;
+      }
+      .album-row {
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 45px;
+      }
+      .text-box {
+        min-width: 100%;
+      }
+      .text-content {
+        padding: 16px;
+        font-size: 1.05rem;
+      }
+      .photo-box {
+        min-height: 260px;
+        padding: 10px;
+      }
+      .photo-box img {
+        min-height: 240px;
+        max-height: 380px;
+      }
+      .vine-corner {
+        width: 65px;
+        height: 65px;
+      }
+      footer.orange-bar {
+        font-size: 1rem;
+        padding: 14px 16px;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- Decorative Side Flower Vines -->
   <div class="side-vine left"></div>
   <div class="side-vine right"></div>
 
   <div class="container">
+    <!-- Main Brand Header -->
     <header class="orange-bar">Loving Jack</header>
 
     <!-- Section 1: Beautiful Jack -->
@@ -175,11 +217,12 @@
       <div class="text-box">
         <div class="orange-bar">1. Beautiful Jack</div>
         <div class="text-content">
-          <p>Write your favorite memory or note for Beautiful Jack right here.</p>
+          <p>My Jack, you're so beautiful</p>
         </div>
       </div>
 
       <div class="photo-box">
+        <!-- Upload photo1.jpg to your GitHub folder, or change the filename below -->
         <img src="photo1.jpg" alt="Beautiful Jack" onerror="this.src='https://placehold.co'" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
@@ -226,11 +269,12 @@
       <div class="text-box">
         <div class="orange-bar">2. Admiring Jack</div>
         <div class="text-content">
-          <p>Add your notes, date, or story behind Admiring Jack in this box.</p>
+          <p>Jack, you're so admiring</p>
         </div>
       </div>
 
       <div class="photo-box">
+        <!-- Upload photo2.jpg to your GitHub folder, or change the filename below -->
         <img src="photo2.jpg" alt="Admiring Jack" onerror="this.src='https://placehold.co'" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
@@ -277,11 +321,12 @@
       <div class="text-box">
         <div class="orange-bar">3. Stunning Jack</div>
         <div class="text-content">
-          <p>Write your third caption for Stunning Jack here.</p>
+          <p>You're so stunning bbg</p>
         </div>
       </div>
 
       <div class="photo-box">
+        <!-- Upload photo3.jpg to your GitHub folder, or change the filename below -->
         <img src="photo3.jpg" alt="Stunning Jack" onerror="this.src='https://placehold.co'" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
@@ -323,6 +368,7 @@
       </div>
     </section>
 
+    <!-- Custom Bottom Footer -->
     <footer class="orange-bar">My Jack, I wouldn't know what to do without you please come back</footer>
   </div>
 
