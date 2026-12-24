@@ -47,60 +47,25 @@
     }
 
     @keyframes sprintAcross {
-      0% {
-        transform: translateX(0) translateY(0) rotate(6deg);
-        opacity: 1;
-      }
+      0% { transform: translateX(0) translateY(0) rotate(6deg); opacity: 1; }
       15% { transform: translateX(18vw) translateY(-8px) rotate(10deg); }
       30% { transform: translateX(36vw) translateY(0px) rotate(5deg); }
       45% { transform: translateX(54vw) translateY(-8px) rotate(10deg); }
       60% { transform: translateX(72vw) translateY(0px) rotate(5deg); }
       75% { transform: translateX(90vw) translateY(-8px) rotate(10deg); }
-      95% {
-        transform: translateX(115vw) translateY(0px) rotate(6deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateX(125vw) translateY(0px);
-        opacity: 0;
-        visibility: hidden;
-      }
+      95% { transform: translateX(115vw) translateY(0px) rotate(6deg); opacity: 1; }
+      100% { transform: translateX(125vw) translateY(0px); opacity: 0; visibility: hidden; }
     }
 
-    /* Fast Leg & Arm Pumping Animation */
-    .baby-leg-front {
-      transform-origin: 48px 66px;
-      animation: pumpLegFront 0.16s infinite alternate ease-in-out;
-    }
-    .baby-leg-back {
-      transform-origin: 44px 66px;
-      animation: pumpLegBack 0.16s infinite alternate ease-in-out;
-    }
-    .baby-arm-front {
-      transform-origin: 50px 44px;
-      animation: pumpArmFront 0.16s infinite alternate ease-in-out;
-    }
-    .baby-arm-back {
-      transform-origin: 46px 44px;
-      animation: pumpArmBack 0.16s infinite alternate ease-in-out;
-    }
+    .baby-leg-front { transform-origin: 48px 66px; animation: pumpLegFront 0.16s infinite alternate ease-in-out; }
+    .baby-leg-back { transform-origin: 44px 66px; animation: pumpLegBack 0.16s infinite alternate ease-in-out; }
+    .baby-arm-front { transform-origin: 50px 44px; animation: pumpArmFront 0.16s infinite alternate ease-in-out; }
+    .baby-arm-back { transform-origin: 46px 44px; animation: pumpArmBack 0.16s infinite alternate ease-in-out; }
 
-    @keyframes pumpLegFront {
-      from { transform: rotate(-38deg); }
-      to { transform: rotate(35deg); }
-    }
-    @keyframes pumpLegBack {
-      from { transform: rotate(35deg); }
-      to { transform: rotate(-38deg); }
-    }
-    @keyframes pumpArmFront {
-      from { transform: rotate(40deg); }
-      to { transform: rotate(-35deg); }
-    }
-    @keyframes pumpArmBack {
-      from { transform: rotate(-35deg); }
-      to { transform: rotate(40deg); }
-    }
+    @keyframes pumpLegFront { from { transform: rotate(-38deg); } to { transform: rotate(35deg); } }
+    @keyframes pumpLegBack { from { transform: rotate(35deg); } to { transform: rotate(-38deg); } }
+    @keyframes pumpArmFront { from { transform: rotate(40deg); } to { transform: rotate(-35deg); } }
+    @keyframes pumpArmBack { from { transform: rotate(-35deg); } to { transform: rotate(40deg); } }
 
     /* 2. Falling Orange Hearts Layer */
     .hearts-container {
@@ -126,15 +91,33 @@
     }
 
     @keyframes fallAndSway {
-      0% {
-        transform: translateY(0vh) translateX(0px) rotate(0deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0vh) translateX(0px) rotate(0deg); opacity: 0; }
       10% { opacity: 0.92; }
       50% { transform: translateY(52vh) translateX(20px) rotate(18deg); }
       90% { opacity: 0.88; }
+      100% { transform: translateY(112vh) translateX(-16px) rotate(-15deg); opacity: 0; }
+    }
+
+    /* Shooting Hot Emojis on Footer Click */
+    .hot-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      user-select: none;
+      filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.85));
+      animation: shootUp 1.6s cubic-bezier(0.16, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes shootUp {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      70% {
+        opacity: 1;
+      }
       100% {
-        transform: translateY(112vh) translateX(-16px) rotate(-15deg);
+        transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
         opacity: 0;
       }
     }
@@ -147,7 +130,6 @@
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.95));
     }
 
-    /* Left & Right Vertical Vines */
     .border-vine.left,
     .border-vine.right {
       top: 0;
@@ -160,7 +142,6 @@
     .border-vine.left { left: 0; }
     .border-vine.right { right: 0; transform: scaleX(-1); }
 
-    /* Top & Bottom Horizontal Vines */
     .border-vine.top,
     .border-vine.bottom {
       left: 0;
@@ -317,13 +298,34 @@
     .vine-bl { bottom: -12px; left: -12px; transform: scaleY(-1); }
     .vine-br { bottom: -12px; right: -12px; transform: scale(-1, -1); }
 
-    /* Bottom Footer Message */
+    /* Interactive Bottom Footer Button */
     footer.orange-bar {
       text-align: center;
       font-size: 1.15rem;
       margin-top: 30px;
       padding: 18px 24px;
       font-style: italic;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    footer.orange-bar:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 
+        0 14px 28px rgba(0, 0, 0, 0.9),
+        0 0 28px rgba(255, 107, 0, 0.65);
+    }
+
+    footer.orange-bar:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.85), 0 4px 18px rgba(255, 107, 0, 0.35); }
+      50% { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.9), 0 4px 28px rgba(255, 140, 36, 0.65); }
     }
 
     /* Mobile Screen Adjustments */
@@ -399,47 +401,28 @@
   <!-- 1. Fast Running Cartoon Baby in a Diaper (First 1.6 Seconds) -->
   <div class="baby-runner" aria-hidden="true">
     <svg viewBox="0 0 100 100" width="100%" height="100%">
-      <!-- Speed Lines Behind Baby -->
       <line x1="2" y1="45" x2="22" y2="45" stroke="#ff6b00" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
       <line x1="6" y1="58" x2="26" y2="58" stroke="#ff9130" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
       <line x1="0" y1="70" x2="18" y2="70" stroke="#ff6b00" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-
-      <!-- Back Arm -->
       <g class="baby-arm-back">
         <path d="M46 44 Q34 50 30 42" stroke="#f5c29b" stroke-width="6.5" stroke-linecap="round" fill="none"/>
       </g>
-
-      <!-- Back Leg -->
       <g class="baby-leg-back">
         <path d="M44 66 L34 84 L26 84" stroke="#f5c29b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </g>
-
-      <!-- Baby Torso -->
       <ellipse cx="48" cy="52" rx="13" ry="15" fill="#f5c29b" transform="rotate(15 48 52)"/>
-
-      <!-- White Diaper with Orange Pin/Accent -->
       <path d="M35 56 Q48 60 60 55 L57 70 Q46 75 37 69 Z" fill="#ffffff" stroke="#dddddd" stroke-width="1.5"/>
       <circle cx="53" cy="61" r="2.2" fill="#ff6b00"/>
-
-      <!-- Front Leg -->
       <g class="baby-leg-front">
         <path d="M50 66 L62 82 L70 80" stroke="#f5c29b" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </g>
-
-      <!-- Front Arm -->
       <g class="baby-arm-front">
         <path d="M52 44 Q64 46 68 38" stroke="#f5c29b" stroke-width="6.5" stroke-linecap="round" fill="none"/>
       </g>
-
-      <!-- Baby Head -->
       <circle cx="54" cy="27" r="15" fill="#f5c29b"/>
-      <!-- Rosy Cheek -->
       <circle cx="60" cy="30" r="3" fill="#ff8a80" opacity="0.7"/>
-      <!-- Determined Eyes Looking Forward -->
       <circle cx="62" cy="24" r="2" fill="#1a1a1a"/>
-      <!-- Little Hair Curl -->
       <path d="M50 12 Q54 5 58 11" stroke="#8d5524" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <!-- Cute Pacifier -->
       <circle cx="67" cy="31" r="3.5" fill="#ff6b00"/>
       <circle cx="69" cy="31" r="2" fill="none" stroke="#ff9130" stroke-width="1.5"/>
     </svg>
@@ -611,12 +594,15 @@
       </div>
     </section>
 
-    <!-- Custom Bottom Footer -->
-    <footer class="orange-bar">My Jack, I wouldn't know what to do without you please come back</footer>
+    <!-- Interactive Bottom Footer Button -->
+    <footer class="orange-bar" id="comeBackBtn" role="button" tabindex="0">
+      My Jack, I wouldn't know what to do without you please come back
+    </footer>
   </div>
 
-  <!-- Script for Falling Orange Hearts -->
+  <!-- Scripts for Falling Hearts & Shooting 🥵 Emojis -->
   <script>
+    // 1. Falling Orange Hearts
     const container = document.getElementById('heartsContainer');
     const heartCount = 24;
 
@@ -642,6 +628,48 @@
 
       container.appendChild(heart);
     }
+
+    // 2. Shoot 🥵 Emojis When Tapping the Footer Button
+    const comeBackBtn = document.getElementById('comeBackBtn');
+
+    function shootHotEmojis(e) {
+      const rect = comeBackBtn.getBoundingClientRect();
+      const burstCount = 36;
+
+      for (let i = 0; i < burstCount; i++) {
+        const emoji = document.createElement('div');
+        emoji.className = 'hot-burst';
+        emoji.textContent = '🥵';
+
+        // Spawn along the width of the footer button
+        const startX = rect.left + Math.random() * rect.width;
+        const startY = rect.top + (rect.height * 0.4);
+
+        // Shoot outward and high upward across the screen
+        const tx = (Math.random() - 0.5) * 340; // spread left/right
+        const ty = -(Math.random() * 480 + 220); // shoot high up
+        const rot = (Math.random() - 0.5) * 120; // playful spin
+        const size = Math.random() * 18 + 20; // 20px to 38px
+        const delay = Math.random() * 0.18;
+
+        emoji.style.left = startX + 'px';
+        emoji.style.top = startY + 'px';
+        emoji.style.fontSize = size + 'px';
+        emoji.style.setProperty('--tx', tx + 'px');
+        emoji.style.setProperty('--ty', ty + 'px');
+        emoji.style.setProperty('--rot', rot + 'deg');
+        emoji.style.animationDelay = delay + 's';
+
+        document.body.appendChild(emoji);
+
+        // Clean up after animation ends
+        setTimeout(() => {
+          emoji.remove();
+        }, 1900);
+      }
+    }
+
+    comeBackBtn.addEventListener('click', shootHotEmojis);
   </script>
 
 </body>
