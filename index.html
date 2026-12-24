@@ -70,20 +70,20 @@
       letter-spacing: 4px;
     }
 
-    /* Side-by-Side Album Rows (1 : 3 Ratio on Desktop) */
+    /* Side-by-Side Album Rows (Photo is ~2.3x wider than Text) */
     .album-row {
       display: flex;
       flex-direction: row;
       align-items: stretch;
       justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 65px;
+      gap: 28px;
+      margin-bottom: 60px;
     }
 
-    /* Left Text Box */
+    /* Left Text Box (1 part width) */
     .text-box {
       flex: 1;
-      min-width: 220px;
+      min-width: 0;
       background-color: var(--card-black);
       border: 2px solid var(--halloween-orange);
       border-radius: 6px;
@@ -94,23 +94,26 @@
 
     .text-box .orange-bar {
       border-radius: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       box-shadow: none;
+      padding: 12px 14px;
     }
 
     .text-content {
-      padding: 20px;
+      padding: 18px 14px;
       font-size: 1.15rem;
-      line-height: 1.65;
+      line-height: 1.6;
       color: #e0e0e0;
       flex: 1;
       display: flex;
       align-items: center;
+      word-wrap: break-word;
     }
 
-    /* Right Large Photo Frame */
+    /* Right Large Photo Frame (More than double the text box width) */
     .photo-box {
-      flex: 3;
+      flex: 2.3;
+      min-width: 0;
       min-height: 440px;
       position: relative;
       border: 3px solid var(--halloween-orange);
@@ -156,48 +159,61 @@
       font-style: italic;
     }
 
-    /* Mobile-First & Small Screen Adjustments */
-    @media (max-width: 900px) {
+    /* Mobile Screen Adjustments (Keeps Side-by-Side Layout!) */
+    @media (max-width: 768px) {
       .container {
-        padding: 20px 32px 45px;
+        padding: 18px 22px 40px;
       }
       .side-vine {
-        width: 28px;
-        background-size: 28px 140px;
+        width: 20px;
+        background-size: 20px 110px;
       }
       header.orange-bar {
-        font-size: 1.65rem;
+        font-size: 1.4rem;
         letter-spacing: 2px;
-        margin-bottom: 30px;
-        padding: 12px 14px;
+        margin-bottom: 24px;
+        padding: 10px 12px;
       }
       .album-row {
-        flex-direction: column;
-        gap: 18px;
-        margin-bottom: 45px;
+        flex-direction: row;
+        gap: 10px;
+        margin-bottom: 28px;
       }
       .text-box {
-        min-width: 100%;
+        flex: 1;
+        border-width: 1.5px;
+      }
+      .text-box .orange-bar {
+        font-size: 0.85rem;
+        padding: 8px 8px;
+        letter-spacing: 0.5px;
       }
       .text-content {
-        padding: 16px;
-        font-size: 1.05rem;
+        padding: 10px 8px;
+        font-size: 0.9rem;
+        line-height: 1.45;
       }
       .photo-box {
-        min-height: 260px;
-        padding: 10px;
+        flex: 2.3;
+        min-height: 210px;
+        padding: 6px;
+        border-width: 2px;
       }
       .photo-box img {
-        min-height: 240px;
-        max-height: 380px;
+        min-height: 195px;
+        max-height: 270px;
       }
       .vine-corner {
-        width: 65px;
-        height: 65px;
+        width: 45px;
+        height: 45px;
       }
+      .vine-tl { top: -6px; left: -6px; }
+      .vine-tr { top: -6px; right: -6px; }
+      .vine-bl { bottom: -6px; left: -6px; }
+      .vine-br { bottom: -6px; right: -6px; }
       footer.orange-bar {
-        font-size: 1rem;
-        padding: 14px 16px;
+        font-size: 0.9rem;
+        padding: 12px 14px;
       }
     }
   </style>
@@ -222,7 +238,6 @@
       </div>
 
       <div class="photo-box">
-        <!-- Upload photo1.jpg to your GitHub folder, or change the filename below -->
         <img src="photo1.jpg" alt="Beautiful Jack" onerror="this.src='https://placehold.co'" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
@@ -274,7 +289,6 @@
       </div>
 
       <div class="photo-box">
-        <!-- Upload photo2.jpg to your GitHub folder, or change the filename below -->
         <img src="photo2.jpg" alt="Admiring Jack" onerror="this.src='https://placehold.co'" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
@@ -326,7 +340,6 @@
       </div>
 
       <div class="photo-box">
-        <!-- Upload photo3.jpg to your GitHub folder, or change the filename below -->
         <img src="photo3.jpg" alt="Stunning Jack" onerror="this.src='https://placehold.co'" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
