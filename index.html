@@ -98,14 +98,26 @@
       100% { transform: translateY(112vh) translateX(-16px) rotate(-15deg); opacity: 0; }
     }
 
-    /* Shooting Hot Emojis on Footer Click */
+    /* Shooting Emojis & "más" Burst on Footer Click */
     .hot-burst {
       position: fixed;
       pointer-events: none;
       z-index: 9998;
       user-select: none;
       filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.85));
-      animation: shootUp 1.6s cubic-bezier(0.16, 0.85, 0.35, 1) forwards;
+      animation: shootUp 1.65s cubic-bezier(0.16, 0.85, 0.35, 1) forwards;
+    }
+
+    .mas-text {
+      font-family: 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      color: #ff9130;
+      text-shadow: 
+        0 2px 4px #000000,
+        0 0 12px #ff6b00,
+        0 0 24px #ff6b00;
+      letter-spacing: 1px;
     }
 
     @keyframes shootUp {
@@ -600,7 +612,7 @@
     </footer>
   </div>
 
-  <!-- Scripts for Falling Hearts & Shooting 🥵 Emojis -->
+  <!-- Scripts for Falling Hearts & Custom 35-Item Fountain -->
   <script>
     // 1. Falling Orange Hearts
     const container = document.getElementById('heartsContainer');
@@ -629,47 +641,60 @@
       container.appendChild(heart);
     }
 
-    // 2. Shoot 🥵 Emojis When Tapping the Footer Button
+    // 2. Shoot 15 🥵, 15 😩, and 5 "más" When Tapping the Footer Button
     const comeBackBtn = document.getElementById('comeBackBtn');
 
-    function shootHotEmojis(e) {
+    function shootCustomBurst() {
       const rect = comeBackBtn.getBoundingClientRect();
-      const burstCount = 36;
 
-      for (let i = 0; i < burstCount; i++) {
-        const emoji = document.createElement('div');
-        emoji.className = 'hot-burst';
-        emoji.textContent = '🥵';
+      // Build the exact 35-item list: 15 🥵, 15 😩, 5 "más"
+      const items = [
+        ...Array(15).fill('🥵'),
+        ...Array(15).fill('😩'),
+        ...Array(5).fill('más')
+      ];
 
-        // Spawn along the width of the footer button
+      // Shuffle so they launch in a natural random mix
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+
+      items.forEach((content) => {
+        const el = document.createElement('div');
+        el.className = 'hot-burst';
+        el.textContent = content;
+
+        if (content === 'más') {
+          el.classList.add('mas-text');
+        }
+
         const startX = rect.left + Math.random() * rect.width;
         const startY = rect.top + (rect.height * 0.4);
 
-        // Shoot outward and high upward across the screen
-        const tx = (Math.random() - 0.5) * 340; // spread left/right
-        const ty = -(Math.random() * 480 + 220); // shoot high up
-        const rot = (Math.random() - 0.5) * 120; // playful spin
-        const size = Math.random() * 18 + 20; // 20px to 38px
-        const delay = Math.random() * 0.18;
+        const tx = (Math.random() - 0.5) * 340;
+        const ty = -(Math.random() * 480 + 220);
+        const rot = content === 'más' ? (Math.random() - 0.5) * 40 : (Math.random() - 0.5) * 120;
+        const size = content === 'más' ? (Math.random() * 10 + 24) : (Math.random() * 16 + 22);
+        const delay = Math.random() * 0.22;
 
-        emoji.style.left = startX + 'px';
-        emoji.style.top = startY + 'px';
-        emoji.style.fontSize = size + 'px';
-        emoji.style.setProperty('--tx', tx + 'px');
-        emoji.style.setProperty('--ty', ty + 'px');
-        emoji.style.setProperty('--rot', rot + 'deg');
-        emoji.style.animationDelay = delay + 's';
+        el.style.left = startX + 'px';
+        el.style.top = startY + 'px';
+        el.style.fontSize = size + 'px';
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--rot', rot + 'deg');
+        el.style.animationDelay = delay + 's';
 
-        document.body.appendChild(emoji);
+        document.body.appendChild(el);
 
-        // Clean up after animation ends
         setTimeout(() => {
-          emoji.remove();
-        }, 1900);
-      }
+          el.remove();
+        }, 2000);
+      });
     }
 
-    comeBackBtn.addEventListener('click', shootHotEmojis);
+    comeBackBtn.addEventListener('click', shootCustomBurst);
   </script>
 
 </body>
