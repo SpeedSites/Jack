@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loving Jack | Photo Album</title>
+  <style>
+    :root {
+      --bg-black: #000000;
+      --card-black: #0a0a0a;
+      --halloween-orange: #ff6b00;
+      --deep-orange: #cc5200;
+      --text-light: #f4f4f4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-light);
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Repeating Side Vine Borders */
+    .side-vine {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 65px;
+      pointer-events: none;
+      z-index: 10;
+      background-repeat: repeat-y;
+      background-size: 65px 240px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='65' height='240' viewBox='0 0 65 240'%3E%3Cpath d='M32 0 C15 60, 50 120, 32 180 C20 210, 35 230, 32 240' stroke='%232e5a27' stroke-width='3' fill='none'/%3E%3Cpath d='M32 45 Q12 35 8 50 Q22 60 32 45 Z' fill='%232e5a27'/%3E%3Cpath d='M34 115 Q54 105 58 120 Q44 130 34 115 Z' fill='%232e5a27'/%3E%3Cpath d='M30 185 Q10 175 6 190 Q20 200 30 185 Z' fill='%232e5a27'/%3E%3Cg transform='translate(14, 52)'%3E%3Ccircle cx='0' cy='-6' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='6' cy='0' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='0' cy='6' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='-6' cy='0' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23000000'/%3E%3C/g%3E%3Cg transform='translate(50, 122)'%3E%3Ccircle cx='0' cy='-6' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='6' cy='0' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='0' cy='6' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='-6' cy='0' r='5' fill='%23ff6b00'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23000000'/%3E%3C/g%3E%3Cg transform='translate(16, 192)'%3E%3Ccircle cx='0' cy='-5' r='4.5' fill='%23cc5200'/%3E%3Ccircle cx='5' cy='0' r='4.5' fill='%23cc5200'/%3E%3Ccircle cx='0' cy='5' r='4.5' fill='%23cc5200'/%3E%3Ccircle cx='-5' cy='0' r='4.5' fill='%23cc5200'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23000000'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .side-vine.left {
+      left: 0;
+    }
+
+    .side-vine.right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 85px 80px;
+    }
+
+    /* Orange Bars with Black Text */
+    .orange-bar {
+      background-color: var(--halloween-orange);
+      color: var(--bg-black);
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 14px 24px;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(255, 107, 0, 0.25);
+    }
+
+    header.orange-bar {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    /* Album Rows */
+    .album-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 65px;
+    }
+
+    /* Left Text Box */
+    .text-box {
+      flex: 1;
+      background-color: var(--card-black);
+      border: 2px solid var(--halloween-orange);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .text-box .orange-bar {
+      border-radius: 0;
+      font-size: 1.4rem;
+      box-shadow: none;
+    }
+
+    .text-content {
+      padding: 24px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #e0e0e0;
+      flex: 1;
+    }
+
+    /* Right Large Photo Frame with Flower Vines */
+    .photo-box {
+      flex: 1.35;
+      min-height: 360px;
+      position: relative;
+      border: 3px solid var(--halloween-orange);
+      border-radius: 6px;
+      background-color: #111111;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(255, 107, 0, 0.15);
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      min-height: 330px;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+      border-radius: 3px;
+    }
+
+    /* Corner Flower Vine Accents on Photo Boxes */
+    .vine-corner {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .vine-tl { top: -14px; left: -14px; }
+    .vine-tr { top: -14px; right: -14px; transform: scaleX(-1); }
+    .vine-bl { bottom: -14px; left: -14px; transform: scaleY(-1); }
+    .vine-br { bottom: -14px; right: -14px; transform: scale(-1, -1); }
+
+    footer.orange-bar {
+      text-align: center;
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 850px) {
+      .container {
+        padding: 25px 50px 50px;
+      }
+      .side-vine {
+        width: 40px;
+        background-size: 40px 180px;
+      }
+      .album-row {
+        flex-direction: column;
+      }
+      .photo-box {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Side Flower Vines -->
+  <div class="side-vine left"></div>
+  <div class="side-vine right"></div>
+
+  <div class="container">
+    <!-- Main Brand Header -->
+    <header class="orange-bar">Loving Jack</header>
+
+    <!-- Section 1: Beautiful Jack -->
+    <section class="album-row">
+      <div class="text-box">
+        <div class="orange-bar">1. Beautiful Jack</div>
+        <div class="text-content">
+          <p>Write your favorite memory or description for Beautiful Jack right here. You can edit this text anytime inside your GitHub file.</p>
+        </div>
+      </div>
+
+      <div class="photo-box">
+        <!-- Replace src="photo1.jpg" with your actual image filename in GitHub -->
+        <img src="photo1.jpg" alt="Beautiful Jack" onerror="this.src='https://placehold.co'" />
+        
+        <!-- Flower Vine Frame Corners -->
+        <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M22 65 Q5 55 12 42 Q26 48 22 65 Z" fill="#2e5a27"/>
+          <path d="M65 22 Q55 5 42 12 Q48 26 65 22 Z" fill="#2e5a27"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-9" r="7" fill="#ff6b00"/><circle cx="9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="9" r="7" fill="#ff6b00"/><circle cx="-9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="0" r="5" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-tr" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M22 65 Q5 55 12 42 Q26 48 22 65 Z" fill="#2e5a27"/>
+          <path d="M65 22 Q55 5 42 12 Q48 26 65 22 Z" fill="#2e5a27"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-9" r="7" fill="#ff6b00"/><circle cx="9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="9" r="7" fill="#ff6b00"/><circle cx="-9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="0" r="5" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-bl" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-8" r="6" fill="#cc5200"/><circle cx="8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="8" r="6" fill="#cc5200"/><circle cx="-8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="0" r="4" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-br" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-8" r="6" fill="#cc5200"/><circle cx="8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="8" r="6" fill="#cc5200"/><circle cx="-8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="0" r="4" fill="#000000"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 2: Admiring Jack -->
+    <section class="album-row">
+      <div class="text-box">
+        <div class="orange-bar">2. Admiring Jack</div>
+        <div class="text-content">
+          <p>Add your notes, date, or story behind Admiring Jack in this box. Everything is framed in Halloween orange and black.</p>
+        </div>
+      </div>
+
+      <div class="photo-box">
+        <!-- Replace src="photo2.jpg" with your actual image filename in GitHub -->
+        <img src="photo2.jpg" alt="Admiring Jack" onerror="this.src='https://placehold.co'" />
+        
+        <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M22 65 Q5 55 12 42 Q26 48 22 65 Z" fill="#2e5a27"/>
+          <path d="M65 22 Q55 5 42 12 Q48 26 65 22 Z" fill="#2e5a27"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-9" r="7" fill="#ff6b00"/><circle cx="9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="9" r="7" fill="#ff6b00"/><circle cx="-9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="0" r="5" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-tr" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M22 65 Q5 55 12 42 Q26 48 22 65 Z" fill="#2e5a27"/>
+          <path d="M65 22 Q55 5 42 12 Q48 26 65 22 Z" fill="#2e5a27"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-9" r="7" fill="#ff6b00"/><circle cx="9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="9" r="7" fill="#ff6b00"/><circle cx="-9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="0" r="5" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-bl" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-8" r="6" fill="#cc5200"/><circle cx="8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="8" r="6" fill="#cc5200"/><circle cx="-8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="0" r="4" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-br" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-8" r="6" fill="#cc5200"/><circle cx="8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="8" r="6" fill="#cc5200"/><circle cx="-8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="0" r="4" fill="#000000"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 3: Stunning Jack -->
+    <section class="album-row">
+      <div class="text-box">
+        <div class="orange-bar">3. Stunning Jack</div>
+        <div class="text-content">
+          <p>Write your third caption for Stunning Jack here. Just upload your three photos to the same GitHub folder as this HTML file.</p>
+        </div>
+      </div>
+
+      <div class="photo-box">
+        <!-- Replace src="photo3.jpg" with your actual image filename in GitHub -->
+        <img src="photo3.jpg" alt="Stunning Jack" onerror="this.src='https://placehold.co'" />
+        
+        <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M22 65 Q5 55 12 42 Q26 48 22 65 Z" fill="#2e5a27"/>
+          <path d="M65 22 Q55 5 42 12 Q48 26 65 22 Z" fill="#2e5a27"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-9" r="7" fill="#ff6b00"/><circle cx="9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="9" r="7" fill="#ff6b00"/><circle cx="-9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="0" r="5" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-tr" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M22 65 Q5 55 12 42 Q26 48 22 65 Z" fill="#2e5a27"/>
+          <path d="M65 22 Q55 5 42 12 Q48 26 65 22 Z" fill="#2e5a27"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-9" r="7" fill="#ff6b00"/><circle cx="9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="9" r="7" fill="#ff6b00"/><circle cx="-9" cy="0" r="7" fill="#ff6b00"/>
+            <circle cx="0" cy="0" r="5" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-bl" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-8" r="6" fill="#cc5200"/><circle cx="8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="8" r="6" fill="#cc5200"/><circle cx="-8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="0" r="4" fill="#000000"/>
+          </g>
+        </svg>
+        <svg class="vine-corner vine-br" viewBox="0 0 100 100">
+          <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g transform="translate(24, 24)">
+            <circle cx="0" cy="-8" r="6" fill="#cc5200"/><circle cx="8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="8" r="6" fill="#cc5200"/><circle cx="-8" cy="0" r="6" fill="#cc5200"/>
+            <circle cx="0" cy="0" r="4" fill="#000000"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <footer class="orange-bar">Loving Jack &bull; Photo Album</footer>
+  </div>
+
+</body>
+</html>
