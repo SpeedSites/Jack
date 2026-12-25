@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loving Jack | Photo Album</title>
+  <title>Jack Carr | </title>
+  <meta name="description" content="Loving Jack — A dedicated photo album for Jack Carr (Jack A. Carr)." />
   <style>
     :root {
       --bg-black: #050505;
@@ -463,7 +464,7 @@
       </div>
 
       <div class="photo-box">
-        <img src="photo1.jpg" alt="Beautiful Jack" />
+        <img src="photo1.jpg" alt="Beautiful Jack Carr" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
           <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -514,7 +515,7 @@
       </div>
 
       <div class="photo-box">
-        <img src="photo2.jpg" alt="Admiring Jack" />
+        <img src="photo2.jpg" alt="Admiring Jack Carr" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
           <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -565,7 +566,7 @@
       </div>
 
       <div class="photo-box">
-        <img src="photo3.jpg" alt="Stunning Jack" />
+        <img src="photo3.jpg" alt="Stunning Jack Carr" />
         
         <svg class="vine-corner vine-tl" viewBox="0 0 100 100">
           <path d="M8 92 C8 40, 40 8, 92 8" stroke="#2e5a27" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -690,12 +691,17 @@
 
         setTimeout(() => {
           el.remove();
-        }, 2000);
+        }, 1900);
       });
     }
 
     comeBackBtn.addEventListener('click', shootCustomBurst);
+    comeBackBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        shootCustomBurst();
+      }
+    });
   </script>
-
 </body>
 </html>
